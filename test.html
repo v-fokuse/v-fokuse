@@ -7,8 +7,8 @@
 <div class="card"><h2>Перед началом</h2><p>Участие добровольное. Можно пропустить вопрос или прекратить выполнение, закрыв страницу. Это учебная проба, а не диагностика. Не указывайте имя, контакты или скриншоты личной статистики.</p><p>Для участия несовершеннолетних соблюдайте согласованный со школой или ответственным взрослым порядок. Подготовьте компьютер с мышью, спокойное место и закройте отвлекающие приложения. Откройте страницу в полноэкранном окне.</p><div class="notice">Форма не отправляет ваши ответы на сервер. После выполнения вы сами скачаете CSV-запись и сможете передать её организатору согласованным способом.</div>
 <form id="surveyform">
 <label class="check"><input id="agree" type="checkbox" required>Я ознакомился(-ась) с информацией и добровольно хочу продолжить.</label>
-<label class="check" style="margin-top:12px"><input id="demo" type="checkbox" checked>Пробный запуск для проверки интерфейса (не включается в исследование).</label>
-<div class="notice warning small">Для настоящего участия организатор должен согласовать процедуру, а участник — снять отметку «Пробный запуск» перед единственным прохождением.</div>
+<label class="check" style="margin-top:12px"><input id="demo" type="checkbox">Пробный запуск для проверки интерфейса (не включается в исследование).</label>
+<div class="notice warning small">По умолчанию включён режим исследования. Отметьте «Пробный запуск», только если вы проверяете интерфейс. Реальное участие добровольное и проводится по согласованной процедуре; пройдите тест один раз.</div>
 <h2 style="margin-top:28px">Анкета участника</h2><p class="small">Ваш код: <strong id="code"></strong>. Все вопросы ниже можно пропустить.</p>
 <div class="cols"><div class="field"><label for="age">Возраст (полных лет)</label><input id="age" type="number" step="1" min="10" max="19" placeholder="Например, 14"></div><div class="field"><label for="grade">Класс</label><input id="grade" type="number" min="5" max="11" step="1" placeholder="Например, 8"></div></div>
 <div class="field"><label for="minutes">1. Сколько минут в день в среднем вы смотрели короткие видеоролики за последние 7 дней?</label><p class="small">Короткие видео — ролики в ленте с возможностью быстро перейти к следующему. Если не смотрели, укажите 0. Если не знаете — оставьте пустым.</p><input id="minutes" type="number" min="0" max="1440" step="1" placeholder="Минуты в день"></div>
@@ -31,7 +31,7 @@ const $=id=>document.getElementById(id);
 const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
 $('code').textContent=code;
 const order=Number(code)%2?['А','Б']:['Б','А'];
-let answers={}, demo=true, block=0, results=[], mode='idle', letters=[], marks=new Set(), end=0, started=0, boundary=null, timerHandle, interrupted=false, currentInterrupt=false, transitionUntil=0;
+let answers={}, demo=false, block=0, results=[], mode='idle', letters=[], marks=new Set(), end=0, started=0, boundary=null, timerHandle, interrupted=false, currentInterrupt=false, transitionUntil=0;
 const areas=['intro','instructions','task','transition','done','cancelled'];
 function show(area,step){for(const a of areas)$(a).hidden=a!==area;document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('active',i===step));window.scrollTo(0,0);}
 function val(id){return $(id).value.trim();}
